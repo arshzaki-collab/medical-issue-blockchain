@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 .venv/
 venv/
+env/
 .pytest_cache/
 .coverage
 htmlcov/
@@ -13,18 +14,28 @@ node_modules/
 dist/
 build/
 .vite/
+*.tsbuildinfo
 blockchain/cache/
 blockchain/artifacts/
 blockchain/typechain-types/
+blockchain/deployment.json
 
 # Environment & Secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 *.pem
 *.key
 
-# Runtime Storage & Datasets & Large Artifacts
+# Local Databases & Temporary Files
+*.sqlite
+*.sqlite3
+*.db
+*.tmp
+*.bak
+*.swp
+
+# Runtime Storage, Datasets & Large Model Checkpoints
 storage/images/*
 !storage/images/.gitkeep
 storage/gradcam/*
@@ -38,6 +49,8 @@ ai_engine/datasets/data/*
 *.npz
 ai_engine/artifacts/checkpoints/*.pt
 ai_engine/artifacts/checkpoints/*.pth
+*.ckpt
+*.onnx
 !ai_engine/artifacts/checkpoints/.gitkeep
 
 # Logs & OS
