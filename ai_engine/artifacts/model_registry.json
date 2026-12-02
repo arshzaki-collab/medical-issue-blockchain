@@ -1,0 +1,125 @@
+{
+  "models": {
+    "efficientnet_b0": {
+      "architecture": "efficientnet_b0",
+      "model_version": "efficientnet_b0_v1.0.0",
+      "modality": "chest_xray",
+      "classes": [
+        "Normal",
+        "Pneumonia"
+      ],
+      "checkpoint_path": "ai_engine/artifacts/checkpoints/efficientnet_b0_chest_xray_v1.0.0.pt",
+      "evaluation_path": "ai_engine/artifacts/evaluations/eval_efficientnet_b0.json",
+      "history_path": "ai_engine/artifacts/evaluations/training_history_efficientnet_b0.json",
+      "dataset_stats": {
+        "source": "pneumoniamnist_224",
+        "train_count": 1600,
+        "val_count": 524,
+        "test_count": 624,
+        "train_normal": 372,
+        "train_pneumonia": 1228
+      },
+      "total_parameters": 4010110,
+      "trainable_parameters": 1131954,
+      "epochs_trained": 3,
+      "training_seconds": 58.27,
+      "test_metrics": {
+        "accuracy": 0.9407,
+        "precision": 0.9491,
+        "recall": 0.9564,
+        "f1_score": 0.9527,
+        "roc_auc": 0.9738,
+        "sensitivity": 0.9564,
+        "specificity": 0.9145,
+        "confusion_matrix": {
+          "labels": [
+            "Normal",
+            "Pneumonia"
+          ],
+          "matrix": [
+            [
+              214,
+              20
+            ],
+            [
+              17,
+              373
+            ]
+          ],
+          "tn": 214,
+          "fp": 20,
+          "fn": 17,
+          "tp": 373
+        },
+        "support": {
+          "total": 624,
+          "normal": 234,
+          "pneumonia": 390
+        }
+      },
+      "trained_at": "2026-12-02T14:39:13.873031+00:00",
+      "status": "ready"
+    },
+    "resnet50": {
+      "architecture": "resnet50",
+      "model_version": "resnet50_v1.0.0",
+      "modality": "chest_xray",
+      "classes": [
+        "Normal",
+        "Pneumonia"
+      ],
+      "checkpoint_path": "ai_engine/artifacts/checkpoints/resnet50_chest_xray_v1.0.0.pt",
+      "evaluation_path": "ai_engine/artifacts/evaluations/eval_resnet50.json",
+      "history_path": "ai_engine/artifacts/evaluations/training_history_resnet50.json",
+      "dataset_stats": {
+        "source": "pneumoniamnist_224",
+        "train_count": 1600,
+        "val_count": 524,
+        "test_count": 624,
+        "train_normal": 372,
+        "train_pneumonia": 1228
+      },
+      "total_parameters": 23512130,
+      "trainable_parameters": 14968834,
+      "epochs_trained": 3,
+      "training_seconds": 210.56,
+      "test_metrics": {
+        "accuracy": 0.8766,
+        "precision": 0.838,
+        "recall": 0.9949,
+        "f1_score": 0.9097,
+        "roc_auc": 0.9822,
+        "sensitivity": 0.9949,
+        "specificity": 0.6795,
+        "confusion_matrix": {
+          "labels": [
+            "Normal",
+            "Pneumonia"
+          ],
+          "matrix": [
+            [
+              159,
+              75
+            ],
+            [
+              2,
+              388
+            ]
+          ],
+          "tn": 159,
+          "fp": 75,
+          "fn": 2,
+          "tp": 388
+        },
+        "support": {
+          "total": 624,
+          "normal": 234,
+          "pneumonia": 390
+        }
+      },
+      "trained_at": "2026-12-02T14:42:56.593523+00:00",
+      "status": "ready"
+    }
+  },
+  "updated_at": "2026-12-02T14:42:56.593873+00:00"
+}

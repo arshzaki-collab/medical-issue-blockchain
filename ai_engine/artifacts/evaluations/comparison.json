@@ -1,0 +1,88 @@
+{
+  "updated_at": "2026-12-02T14:42:56.591903+00:00",
+  "modality": "chest_xray",
+  "models": {
+    "efficientnet_b0": {
+      "architecture": "efficientnet_b0",
+      "model_version": "efficientnet_b0_v1.0.0",
+      "modality": "chest_xray",
+      "dataset_source": "pneumoniamnist_224",
+      "evaluated_at": "2026-12-02T14:39:13.870752+00:00",
+      "metrics": {
+        "accuracy": 0.9407,
+        "precision": 0.9491,
+        "recall": 0.9564,
+        "f1_score": 0.9527,
+        "roc_auc": 0.9738,
+        "sensitivity": 0.9564,
+        "specificity": 0.9145,
+        "confusion_matrix": {
+          "labels": [
+            "Normal",
+            "Pneumonia"
+          ],
+          "matrix": [
+            [
+              214,
+              20
+            ],
+            [
+              17,
+              373
+            ]
+          ],
+          "tn": 214,
+          "fp": 20,
+          "fn": 17,
+          "tp": 373
+        },
+        "support": {
+          "total": 624,
+          "normal": 234,
+          "pneumonia": 390
+        }
+      }
+    },
+    "resnet50": {
+      "architecture": "resnet50",
+      "model_version": "resnet50_v1.0.0",
+      "modality": "chest_xray",
+      "dataset_source": "pneumoniamnist_224",
+      "evaluated_at": "2026-12-02T14:42:56.589989+00:00",
+      "metrics": {
+        "accuracy": 0.8766,
+        "precision": 0.838,
+        "recall": 0.9949,
+        "f1_score": 0.9097,
+        "roc_auc": 0.9822,
+        "sensitivity": 0.9949,
+        "specificity": 0.6795,
+        "confusion_matrix": {
+          "labels": [
+            "Normal",
+            "Pneumonia"
+          ],
+          "matrix": [
+            [
+              159,
+              75
+            ],
+            [
+              2,
+              388
+            ]
+          ],
+          "tn": 159,
+          "fp": 75,
+          "fn": 2,
+          "tp": 388
+        },
+        "support": {
+          "total": 624,
+          "normal": 234,
+          "pneumonia": 390
+        }
+      }
+    }
+  }
+}

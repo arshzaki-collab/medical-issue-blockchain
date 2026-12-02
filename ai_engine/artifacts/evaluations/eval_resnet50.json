@@ -1,0 +1,41 @@
+{
+  "architecture": "resnet50",
+  "model_version": "resnet50_v1.0.0",
+  "modality": "chest_xray",
+  "dataset_source": "pneumoniamnist_224",
+  "evaluated_at": "2026-12-02T14:42:56.589989+00:00",
+  "metrics": {
+    "accuracy": 0.8766,
+    "precision": 0.838,
+    "recall": 0.9949,
+    "f1_score": 0.9097,
+    "roc_auc": 0.9822,
+    "sensitivity": 0.9949,
+    "specificity": 0.6795,
+    "confusion_matrix": {
+      "labels": [
+        "Normal",
+        "Pneumonia"
+      ],
+      "matrix": [
+        [
+          159,
+          75
+        ],
+        [
+          2,
+          388
+        ]
+      ],
+      "tn": 159,
+      "fp": 75,
+      "fn": 2,
+      "tp": 388
+    },
+    "support": {
+      "total": 624,
+      "normal": 234,
+      "pneumonia": 390
+    }
+  }
+}

@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: medchain-postgres-compose
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-medchain_ehr}
+      POSTGRES_USER: ${POSTGRES_USER:-medchain_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medchain_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medchain_user} -d ${POSTGRES_DB:-medchain_ehr}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  blockchain:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/blockchain.Dockerfile
+    container_name: medchain-blockchain
+    ports:
+      - "8545:8545"
+    volumes:
+      - blockchain_deploy:/app/blockchain
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8545 >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    container_name: medchain-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      blockchain:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-medchain_user}:${POSTGRES_PASSWORD:-medchain_dev_password}@postgres:5432/${POSTGRES_DB:-medchain_ehr}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-CHANGE_ME_TO_A_SECURE_RANDOM_64_CHAR_SECRET_KEY_FOR_LOCAL_DEV}
+      BLOCKCHAIN_RPC_URL: http://blockchain:8545
+      BLOCKCHAIN_DEPLOYMENT_FILE: /app/blockchain-shared/deployment.json
+      STORAGE_ROOT: /app/storage
+      AI_ARTIFACTS_DIR: /app/ai_engine/artifacts
+      BACKEND_CORS_ORIGINS: '["http://localhost:5173","http://localhost:3000","http://localhost"]'
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+      - ./ai_engine/artifacts:/app/ai_engine/artifacts
+      - blockchain_deploy:/app/blockchain-shared:ro
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend.Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000/api
+    container_name: medchain-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:
+  blockchain_deploy:

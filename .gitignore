@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend / Blockchain
+node_modules/
+dist/
+build/
+.vite/
+blockchain/cache/
+blockchain/artifacts/
+blockchain/typechain-types/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Runtime Storage & Datasets & Large Artifacts
+storage/images/*
+!storage/images/.gitkeep
+storage/gradcam/*
+!storage/gradcam/.gitkeep
+storage/reports/*
+!storage/reports/.gitkeep
+ai_engine/datasets/raw/*
+!ai_engine/datasets/raw/.gitkeep
+ai_engine/datasets/data/*
+!ai_engine/datasets/data/.gitkeep
+*.npz
+ai_engine/artifacts/checkpoints/*.pt
+ai_engine/artifacts/checkpoints/*.pth
+!ai_engine/artifacts/checkpoints/.gitkeep
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
